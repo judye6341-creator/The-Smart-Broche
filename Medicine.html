@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>النموذج الطبي</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .required:after {
+            content: " *";
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>النموذج الطبي</h1>
+        <form id="medicalForm">
+            <div class="form-group">
+                <label for="name" class="required">الاسم الكامل</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="age" class="required">العمر</label>
+                <input type="number" id="age" name="age" min="1" max="120" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email" class="required">البريد الإلكتروني</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="emergencyPhone" class="required">هاتف الطوارئ</label>
+                <input type="tel" id="emergencyPhone" name="emergencyPhone" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="medications">الأدوية التي تتناولها</label>
+                <textarea id="medications" name="medications" placeholder="يرجى ذكر جميع الأدوية التي تتناولها بانتظام مع الجرعات"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="allergies">الحساسيات المعروفة</label>
+                <textarea id="allergies" name="allergies" placeholder="أي حساسية لديك للأدوية أو الأطعمة أو غيرها"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="medicalHistory">التاريخ الطبي</label>
+                <textarea id="medicalHistory" name="medicalHistory" placeholder="أي أمراض مزمنة أو عمليات جراحية سابقة"></textarea>
+            </div>
+            
+            <button type="submit">إرسال البيانات</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('medicalForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // يمكنك هنا إضافة كود لجمع البيانات وإرسالها إلى الخادم
+            const formData = {
+                name: document.getElementById('name').value,
+                age: document.getElementById('age').value,
+                email: document.getElementById('email').value,
+                emergencyPhone: document.getElementById('emergencyPhone').value,
+                medications: document.getElementById('medications').value,
+                allergies: document.getElementById('allergies').value,
+                medicalHistory: document.getElementById('medicalHistory').value
+            };
+            
+            console.log('تم إرسال النموذج:', formData);
+            alert('تم استلام بياناتك بنجاح! شكراً لتعبئة النموذج.');
+            
+            // هنا يمكنك إضافة كود لإرسال البيانات إلى الخادم باستخدام fetch أو XMLHttpRequest
+            // مثال:
+            // fetch('/api/save-medical-data', {
+            //     method: 'POST',
+            //     headers: {
+            //         'Content-Type': 'application/json',
+            //     },
+            //     body: JSON.stringify(formData),
+            // })
+            // .then(response => response.json())
+            // .then(data => console.log('Success:', data))
+            // .catch(error => console.error('Error:', error));
+        });
+    </script>
+</body>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>مولد QR Code</title>
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+        }
+        #qrcode {
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ddd;
+            display: inline-block;
+        }
+        input {
+            padding: 10px;
+            width: 300px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <h1>مولد QR Code لموقعك</h1>
+    
+    <input type="text" id="websiteUrl" placeholder="أدخل رابط موقعك هنا" value="https://www.example.com">
+    <button onclick="generateQR()">إنشاء QR Code</button>
+    
+    <div id="qrcode"></div>
+    
+    <script>
+        function generateQR() {
+            // مسح أي QR Code موجود مسبقاً
+            document.getElementById("qrcode").innerHTML = "";
+            
+            // الحصول على الرابط من حقل الإدخال
+            const websiteUrl = document.getElementById("websiteUrl").value;
+            
+            // إنشاء QR Code جديد
+            new QRCode(document.getElementById("qrcode"), {
+                text: websiteUrl,
+                width: 200,
+                height: 200,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        }
+        
+        // إنشاء QR Code تلقائياً عند تحميل الصفحة
+        window.onload = generateQR;
+    </script>
+</body>
+</html>
